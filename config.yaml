@@ -1,0 +1,34 @@
+# ─────────────────────────────────────────────────────────────
+#  BankNifty Mean Reversion — Paper Trading Config
+# ─────────────────────────────────────────────────────────────
+
+kite:
+  api_key: "m70at12upene90fh"
+  access_token: "O9hYRyR9xqmPmfk4eni2MkS6zfAu6g6m"
+
+risk:
+  max_daily_loss: 10000        # ₹ — kill switch triggers if breached
+  max_concurrent_positions: 3  # max open paper trades at once
+  lot_size: 15                 # BankNifty lot size
+  slippage_pct: 0.0005         # 0.05% per leg
+  option_spread_pts: 2.5       # bid-ask spread cost
+
+strategy:
+  rsi_sell_ce: 72              # RSI above this → sell CE signal
+  rsi_buy_pe: 28               # RSI below this → sell PE signal
+  rsi_exit: 50                 # RSI cross 50 → exit
+  ema_slope_thresh: 0.05       # flat EMA threshold
+  bb_period: 20
+  bb_std: 2.0
+  atr_period: 14
+  atr_avg_period: 20
+  vwap_mult: 1.5               # straddle entry at ±1.5x ATR from VWAP
+  sl_mult: 1.8                 # SL at 1.8x ATR breach
+  time_exit_mins: 60           # max hold duration
+  cooldown_mins: 15            # min gap between same-side trades
+  strike_gap: 100              # BankNifty strike increment
+
+kill_switch: false             # set true to halt all new entries immediately
+
+db_path: "paper_trader.db"
+log_path: "paper_trader.log"
